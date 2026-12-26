@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101619">
+  <meta name="description" content="Pilot an industrial rescue arm and recover cargo in a 90-second 3D mission.">
+  <title>TITAN PUPPET — Cargo Recovery</title>
+</head>
+<body>
+<div id="app">
+  <header class="masthead">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><div>
+      <strong>TITAN <b>PUPPET</b></strong><small>CARGO RECOVERY SYSTEM</small>
+    </div></div>
+    <div class="header-right">
+      <span class="system"><i></i> BAY 07 ONLINE</span>
+      <button id="mute" class="icon-button" type="button" aria-label="Mute audio" title="Mute audio">♪</button>
+      <button id="settings" class="icon-button" type="button" aria-label="Settings" title="Settings">⚙</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="viewport-panel" aria-label="Cargo bay and mission HUD">
+      <div class="panel-top"><span><i></i> ARENA <b>/</b> BAY 07</span><span class="feed">FIXED CAMERA <b>•</b> 01</span></div>
+      <div id="arena">
+        <div class="metrics" aria-label="Mission statistics">
+          <div><small>SCORE</small><strong id="score">000</strong></div>
+          <div><small>TARGET</small><strong id="target">800</strong></div>
+          <div class="timer"><small>TIME LEFT</small><strong id="time">01:30</strong></div>
+        </div>
+        <div class="reticle-note"><span></span> LIVE SIMULATION</div>
+        <div id="toast" class="toast" role="status" hidden><b id="toast-title"></b><span id="toast-detail"></span></div>
+        <div class="arena-legend" id="arena-legend">
+          <span><b class="cell-color">◇</b> Power cells</span><span><b class="med-color">+</b> Med supplies</span>
+        </div>
+        <div id="overlay" class="overlay" hidden>
+          <section id="dialog" class="dialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dialog-title"></section>
+        </div>
+      </div>
+      <div class="panel-bottom">
+        <span><i id="tracking-dot"></i><b id="tracking">Mouse ready</b></span>
+        <span id="grip-state"><b>CLAW</b> OPEN</span>
+        <span class="escape-hint"><kbd>ESC</kbd> Pause</span>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <section class="mission-panel">
+        <div class="eyebrow"><span></span> MISSION BRIEF</div>
+        <h1 id="brief-title">Cargo<br>Recovery</h1>
+        <p id="brief-copy">A damaged bay is losing supplies. Pilot the rescue arm and sort cargo into its marked delivery bay.</p>
+        <div class="phase-list" aria-label="Mission phases">
+          <div class="phase" data-phase="0"><span>01</span><div><b>Conveyor intake</b><small>Recover crates from the belt</small></div><i></i></div>
+          <div class="phase" data-phase="1"><span>02</span><div><b>Cargo sorting</b><small>Match two types of cargo</small></div><i></i></div>
+          <div class="phase" data-phase="2"><span>03</span><div><b>Overhead breach</b><small>Intercept falling cargo</small></div><i></i></div>
+        </div>
+        <div id="lobby-actions">
+          <button class="primary full" id="start" type="button">Start tutorial <span>↗</span></button>
+          <button class="text-button full" id="skip-lobby" type="button">Skip tutorial · Start mission</button>
+        </div>
+        <div id="active-actions" hidden>
+          <button class="secondary full" id="skip-active" type="button">Skip tutorial</button>
+          <div id="tally" class="tally" hidden><span>Delivered <b id="delivered">0</b></span><span>Missed <b id="missed">0</b></span><span>Streak <b id="streak">0</b></span></div>
+        </div>
+      </section>
+
+      <section class="controls-panel">
+        <div class="eyebrow"><span></span> CONTROL INPUT</div>
+        <div class="mode-picker" role="group" aria-label="Control input">
+          <button type="button" data-mode="mouse" aria-pressed="true" title="Mouse Controls"><span aria-hidden="true">◈</span> Mouse</button>
+          <button type="button" data-mode="webcam" aria-pressed="false" title="Webcam Controls"><span aria-hidden="true">◎</span> Webcam</button>
+          <button type="button" data-mode="keyboard" aria-pressed="false" title="Keyboard Controls"><span aria-hidden="true">▤</span> Keys</button>
+        </div>
+        <p id="control-hint">Move the mouse to aim. Hold left click to grab, release to drop.</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer"><span>ON-DEVICE SIMULATION <b> / </b> LOCAL INPUT</span><span>TITAN SYSTEMS <b>·</b> BAY 07</span></footer>
+</div>
+<div id="camera-feed" hidden>
+  <div class="video-wrap">
+    <video id="preview" muted autoplay playsinline></video>
+    <span id="move-label" class="role-label" hidden>MOVE</span>
+    <span id="grip-label" class="role-label grip" hidden>GRIP</span>
+  </div>
+  <small><i></i> CAMERA PREVIEW · LOCAL</small>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
